@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Profile - Campus Hub</title>
+</head>
+<body>
+    <h1>Student Profile</h1>
+
+    <p>Name: {{ user.name }}</p>
+    <p>Email: {{ user.email }}</p>
+    <p>Role: {{ user.role }}</p>
+
+    <a href="/">Home</a>
+
+    <br><br>
+
+    <a href="{{ url_for('auth.edit_profile') }}">Edit Profile</a>
+
+    <br><br>
+
+    <form action="{{ url_for('auth.logout') }}" method="POST">
+        <button type="submit">Logout</button>
+    </form>
+</body>
+</html>
