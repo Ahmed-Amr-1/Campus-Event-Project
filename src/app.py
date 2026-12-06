@@ -1,15 +1,12 @@
-from flask import Flask, render_template
-from controllers.auth_controller import auth_bp
-import os
+
+from flask import Flask
+from controllers.registration_controller import registration_bp
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = os.environ["CAMPUS_SESSION_SECRET"]
 
-app.register_blueprint(auth_bp)
+app.secret_key = "change-this-to-a-secure-secret"
 
-@app.route("/")
-def home():
-    return render_template("home.html")
+app.register_blueprint(registration_bp)
 
 if __name__ == "__main__":
     app.run(debug=True)
