@@ -1,0 +1,35 @@
+<h2>{{ event.title }}</h2>
+
+<p>{{ event.description }}</p>
+
+{% if session.get('student_id') %}
+
+    {% if is_registered %}
+
+        <form method="POST"
+              action="/cancel/{{ event.event_id }}">
+            <button type="submit">
+                Cancel Registration
+            </button>
+        </form>
+
+    {% else %}
+
+        <form method="POST"
+              action="/register/{{ event.event_id }}">
+            <button type="submit">
+                Register
+            </button>
+        </form>
+
+    {% endif %}
+
+{% else %}
+
+    <p>Please login to register.</p>
+
+{% endif %}
+
+{% for message in get_flashed_messages() %}
+    <p>{{ message }}</p>
+{% endfor %}
