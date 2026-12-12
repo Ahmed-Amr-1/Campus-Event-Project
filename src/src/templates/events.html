@@ -1,0 +1,104 @@
+<!-- hamza -->
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusHub | Events</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="navbar">
+        <h2>CampusHub</h2>
+        <span>Zewail City</span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <p class="eyebrow">YOUR CAMPUS. YOUR EVENTS.</p>
+            <h1>Discover Campus Events</h1>
+            <p>Explore workshops, meetups and student activities.</p>
+
+            
+<form action="/events" method="GET" class="search-form">
+
+    <input type="search"
+           name="keyword"
+           placeholder="Search for events..."
+           value="{{ keyword }}">
+
+    <label for="date_from">From Date:</label>
+    <input type="date"
+           id="date_from"
+           name="date_from"
+           value="{{ date_from }}">
+
+    <label for="date_to">To Date:</label>
+    <input type="date"
+           id="date_to"
+           name="date_to"
+           min="{{ date_from }}"
+           value="{{ date_to }}">
+
+    <label for="club_category">Club Category:</label>
+    <select id="club_category" name="club_category">
+        <option value="">All Categories</option>
+        <option value="Technology"
+            {% if club_category == "Technology" %}selected{% endif %}>
+            Technology
+        </option>
+        <option value="Sports"
+            {% if club_category == "Sports" %}selected{% endif %}>
+            Sports
+        </option>
+        <option value="Arts"
+            {% if club_category == "Arts" %}selected{% endif %}>
+            Arts
+        </option>
+    </select>
+
+    <button type="submit">Search</button>
+
+</form>
+
+        </section>
+
+        <h2 class="section-title">Upcoming Events</h2>
+
+        <section class="events-grid">
+            {% for event in events %}
+
+                <article class="event-card">
+
+                    <div class="card-top">
+                        <span>Campus Event</span>
+                        <span class="status">{{ event.status }}</span>
+                    </div>
+
+                    <div class="card-content">
+                        <h3>{{ event.title }}</h3>
+                        <p>{{ event.description }}</p>
+
+                        <p>{{ event.start_date }}</p>
+                        <p>{{ event.location }}</p>
+                        <p>Capacity: {{ event.capacity }}</p>
+
+                        <a href="{{ url_for('registration.event_details', event_id=event.event_id) }}">
+                            View Details
+                        </a>
+                    </div>
+
+                </article>
+
+            {% else %}
+                <p>No upcoming events available.</p>
+            {% endfor %}
+        </section>
+
+    </main>
+
+</body>
+</html>

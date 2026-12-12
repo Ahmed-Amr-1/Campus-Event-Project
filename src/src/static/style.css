@@ -1,0 +1,150 @@
+// hamza
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b1220;
+    color: #ffffff;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    background: #111c30;
+    border-bottom: 1px solid #26354e;
+}
+
+.navbar h2 {
+    margin: 0;
+    color: #60a5fa;
+}
+
+.navbar span {
+    color: #94a3b8;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.hero {
+    background: #17243b;
+    border-radius: 20px;
+    padding: 45px;
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    color: #60a5fa;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin: 15px 0;
+    color: white;
+}
+
+.hero p {
+    color: #cbd5e1;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border-radius: 9px;
+    border: none;
+    font-size: 15px;
+}
+
+.search-form button {
+    padding: 12px 25px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.search-form button:hover {
+    background: #1d4ed8;
+}
+
+.section-title {
+    color: white;
+    margin-bottom: 20px;
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.event-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #243754;
+    color: #93c5fd;
+}
+
+.status {
+    background: #14532d;
+    color: #bbf7d0;
+    padding: 6px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card-content h3 {
+    margin-top: 0;
+    color: white;
+    font-size: 22px;
+}
+
+.card-content p {
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    .hero {
+        padding: 24px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+}
