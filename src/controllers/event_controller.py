@@ -9,7 +9,7 @@ def show_events():
     date_to = request.args.get("date_to", "")
     club_category = request.args.get("club_category", "")
     events = get_events(keyword, date_from, date_to, club_category)
-
+    
     return render_template(
         "events.html",
         events=events,
