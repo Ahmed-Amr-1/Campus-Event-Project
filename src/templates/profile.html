@@ -15,6 +15,13 @@
 {% else %}<p>No approved clubs yet.</p>{% endfor %}
 {% endif %}
 <h2>Notifications</h2>
+<form method="post" action="/preferences">{% include 'form_token.html' %}
+<label>Show <select name="mode">
+{% for value,label in [('all','All updates'),('registered','My registrations'),('clubs','Followed clubs')] %}
+<option value="{{ value }}" {% if user.notice_mode == value %}selected{% endif %}>{{ label }}</option>
+{% endfor %}</select></label>
+<p>Cancellation notices for your registrations always appear.</p>
+<button>Save preferences</button></form>
 {% for notice in notices %}<p>{{ notice }}</p>{% else %}<p>No updates.</p>{% endfor %}
 <form action="/logout" method="post">{% include 'form_token.html' %}<button>Log out</button></form>
 {% endblock %}
