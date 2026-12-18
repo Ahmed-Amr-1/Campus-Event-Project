@@ -1,26 +1,20 @@
-
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Student Profile - Campus Hub</title>
-</head>
-<body>
-    <h1>Student Profile</h1>
-
-    <p>Name: {{ user.name }}</p>
-    <p>Email: {{ user.email }}</p>
-    <p>Role: {{ user.role }}</p>
-
-    <a href="/">Home</a>
-
-    <br><br>
-
-    <a href="{{ url_for('auth.edit_profile') }}">Edit Profile</a>
-
-    <br><br>
-
-    <form action="{{ url_for('auth.logout') }}" method="POST">
-        <button type="submit">Logout</button>
-    </form>
-</body>
-</html>
+{% extends 'account_base.html' %}
+{% block body %}
+<h1>{{ user.name }}</h1>
+{% if user.has_photo %}<img src="/profile/photo" width="100" alt="Your profile photo">{% endif %}
+<p>{{ user.email }} · {{ user.role }} · {{ user.major }}</p>
+<a href="/profile/edit">Edit profile</a> · <a href="/events">Browse events</a>
+{% if user.role == 'student' %}
+<h2>Clubs</h2>
+{% for club in clubs %}
+<form method="post" action="{{ url_for('auth.subscription',cid=club.id) }}">
+{% include 'form_token.html' %}
+{{ club.name }}
+<button name="action" value="{{ 'unfollow' if club.following else 'follow' }}">{{ 'Unfollow' if club.following else 'Follow' }}</button>
+</form>
+{% else %}<p>No approved clubs yet.</p>{% endfor %}
+{% endif %}
+<h2>Notifications</h2>
+{% for notice in notices %}<p>{{ notice }}</p>{% else %}<p>No updates.</p>{% endfor %}
+<form action="/logout" method="post">{% include 'form_token.html' %}<button>Log out</button></form>
+{% endblock %}
