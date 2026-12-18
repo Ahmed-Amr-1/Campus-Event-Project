@@ -1,0 +1,5 @@
+{% extends 'account_base.html' %}{% block body %}
+<h1>Reset password</h1><form method="post">{% include 'form_token.html' %}
+{% if reset %}<label>New password<input type="password" name="password" required></label><button>Save password</button>
+{% else %}<label>University email<input type="email" name="email" required></label><button>Send reset link</button>{% endif %}
+</form><a href="/login">Back to login</a>{% endblock %}

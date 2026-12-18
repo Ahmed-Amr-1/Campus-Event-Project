@@ -1,0 +1,44 @@
+<!-- ahmed -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Details - Campus Hub</title>
+</head>
+<body>
+
+    <h2>{{ event.title }}</h2>
+    <p>{{ event.description }}</p>
+
+    {% for message in get_flashed_messages() %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    {% if session.get("user_id") %}
+
+        {% if is_registered %}
+
+            <form method="POST"
+                  action="{{ url_for('registration.cancel_event', event_id=event.event_id) }}">
+                <button type="submit">
+                    Cancel Registration
+                </button>
+            </form>
+
+        {% else %}
+
+            <form method="POST"
+                  action="{{ url_for('registration.register_event', event_id=event.event_id) }}">
+                <button type="submit">
+                    Register
+                </button>
+            </form>
+
+        {% endif %}
+
+    {% else %}
+        <p>Please login to register.</p>
+        <a href="{{ url_for('auth.login') }}">Login</a>
+    {% endif %}
+
+</body>
+</html>
