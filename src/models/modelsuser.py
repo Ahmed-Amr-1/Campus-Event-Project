@@ -1,4 +1,4 @@
-
+# ahmed
 import os
 import mysql.connector
 
@@ -9,5 +9,6 @@ def get_connection():
         port=3306,
         user="campus_app",
         password=os.environ["CAMPUS_DB_PASSWORD"],
-        database="campus_hub"
+        database=os.getenv("CAMPUS_DB_NAME", "campus_hub")
     )
+

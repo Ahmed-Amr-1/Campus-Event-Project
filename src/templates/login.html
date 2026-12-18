@@ -1,24 +1,7 @@
+{% extends 'account_base.html' %}{% block body %}
+<h1>Log in</h1><form method="post">{% include 'form_token.html' %}
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Login - Campus Hub</title>
-</head>
-<body>
-    <h1>Login</h1>
-
-    <form action="/login" method="POST">
-        <label>Email:</label>
-        <input type="email" name="email" required>
-
-        <br><br>
-
-        <label>Password:</label>
-        <input type="password" name="password" required>
-
-        <br><br>
-
-        <button type="submit">Login</button>
-    </form>
-</body>
-</html>
+<label>University email<input type="email" name="email" required></label>
+<label>Password<input type="password" name="password" required></label>
+<button>Log in</button></form>
+<a href="/forgot">Forgot password?</a> � <a href="/register">Create account</a>{% endblock %}

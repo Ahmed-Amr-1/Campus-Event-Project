@@ -1,34 +1,7 @@
-
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit Profile - Campus Hub</title>
-</head>
-<body>
-
-    <h1>Edit Profile</h1>
-
-    <form action="/profile/edit" method="POST">
-
-        <label>Name:</label>
-
-        <input
-            type="text"
-            name="name"
-            value="{{ user.name }}"
-            maxlength="100"
-            required
-        >
-
-        <br><br>
-
-        <button type="submit">Save Changes</button>
-
-    </form>
-
-    <br>
-
-    <a href="/profile">Back to Profile</a>
-
-</body>
-</html>
+{% extends 'account_base.html' %}{% block body %}
+<h1>Edit profile</h1><form method="post" enctype="multipart/form-data">
+{% include 'form_token.html' %}
+<label>Name<input name="name" value="{{ user.name }}" maxlength="100" required></label>
+<label>Major<input name="major" value="{{ user.major }}" maxlength="100"></label>
+<label>Photo (PNG or JPEG, up to 1 MB)<input name="photo" type="file" accept="image/png,image/jpeg"></label>
+<button>Save</button> <a href="/profile">Cancel</a></form>{% endblock %}
