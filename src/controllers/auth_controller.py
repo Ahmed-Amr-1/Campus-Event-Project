@@ -72,7 +72,18 @@ def profile():
         return redirect(url_for("auth.login"))
     repo = get_repository()
     return render_template("profile.html", user=user, clubs=repo.clubs(user["id"]),
-                           notices=AccountService(repo).notifications(user["id"]))
+                           notices=AccountService(repo).notifications(user["id"],user.get("notice_mode","all")))
+
+
+@auth_bp.route("/preferences", methods=["POST"])
+def preferences():
+    user = account()
+    if not user:
+        abort(403)
+    service = AccountService(get_repository())
+    if not service.preferences(user["id"],request.form.get("mode")):
+        abort(400)
+    return redirect(url_for("auth.profile"))
 
 
 @auth_bp.route("/profile/photo", methods=["GET"])
