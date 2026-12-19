@@ -7,6 +7,13 @@ from models.event import update_owned_event, cancel_owned_event
 from models.event import is_club_manager, get_manager_events
 from models.feedback import get_feedback_events, add_feedback
 from models.calendar_view import get_calendar_events, build_calendar
+from models.favorites import (
+    get_favorite_events,
+    add_favorite,
+    remove_favorite,
+    is_student
+)
+
 event_bp = Blueprint("events", __name__)
 
 
@@ -41,6 +48,7 @@ def show_events():
     club_category = request.args.get("club_category", "")
 
     events = get_events(keyword, date_from, date_to, club_category)
+    can_favorite = is_student(session.get("user_id"))
 
     return render_template(
         "events.html",
@@ -48,7 +56,21 @@ def show_events():
         keyword=keyword,
         date_from=date_from,
         date_to=date_to,
-        club_category=club_category
+        club_category=club_category,
+        can_favorite=can_favorite,
+        token=form_token() if can_favorite else None
+    )
+
+
+@event_bp.route("/manage-events")
+def manage_events():
+    user_id = manager_id()
+    events = get_manager_events(user_id)
+
+    return render_template(
+        "manage_events.html",
+        events=events,
+        token=form_token()
     )
 
 
@@ -164,3 +186,40 @@ def calendar_view():
         year=year,
         month=month
     )
+
+
+def favorite_student_id():
+    user_id = session.get("user_id")
+
+    if not is_student(user_id):
+        abort(403)
+
+    return user_id
+
+@event_bp.route("/favorites")
+def favorites():
+    user_id = favorite_student_id()
+
+    return render_template(
+        "favorites.html",
+        events=get_favorite_events(user_id),
+        token=form_token()
+    )
+
+
+@event_bp.route("/favorites/<int:event_id>/add", methods=["POST"])
+def save_favorite(event_id):
+    user_id = favorite_student_id()
+    check_token()
+    add_favorite(user_id, event_id)
+
+    return redirect(url_for("events.show_events"))
+
+
+@event_bp.route("/favorites/<int:event_id>/remove", methods=["POST"])
+def delete_favorite(event_id):
+    user_id = favorite_student_id()
+    check_token()
+    remove_favorite(user_id, event_id)
+
+    return redirect(url_for("events.favorites"))
