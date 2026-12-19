@@ -74,6 +74,18 @@ def manage_events():
     )
 
 
+@event_bp.route("/manage-events")
+def manage_events():
+    user_id = manager_id()
+    events = get_manager_events(user_id)
+
+    return render_template(
+        "manage_events.html",
+        events=events,
+        token=form_token()
+    )
+
+
 @event_bp.route("/events/<int:event_id>/edit", methods=["GET", "POST"])
 def edit_event(event_id):
     user_id = manager_id()
