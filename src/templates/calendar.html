@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Calendar</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Event Calendar</h1>
+
+        <form method="GET">
+            <label>Month</label>
+            <input type="number" name="month"
+                   min="1" max="12" value="{{ month }}">
+
+            <label>Year</label>
+            <input type="number" name="year"
+                   min="1900" max="2100" value="{{ year }}">
+
+            <button type="submit">Show Calendar</button>
+        </form>
+
+        <h2>{{ month }} / {{ year }}</h2>
+
+        <table border="1" width="100%">
+            <tr>
+                <th>Sun</th>
+                <th>Mon</th>
+                <th>Tue</th>
+                <th>Wed</th>
+                <th>Thu</th>
+                <th>Fri</th>
+                <th>Sat</th>
+            </tr>
+
+            {% for week in weeks %}
+            <tr>
+                {% for day in week %}
+                <td style="height: 100px; vertical-align: top;">
+                    {% if day.day != 0 %}
+                        <strong>{{ day.day }}</strong>
+
+                        {% for event in day.events %}
+                            <p>{{ event.title }}</p>
+                        {% endfor %}
+                    {% endif %}
+                </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+
+        <a href="{{ url_for('events.show_events') }}">Back</a>
+    </main>
+</body>
+</html>
