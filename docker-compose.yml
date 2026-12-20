@@ -1,0 +1,33 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: campus_hub
+      MYSQL_USER: campus_app
+      MYSQL_PASSWORD: ${CAMPUS_DB_PASSWORD:?required}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?required}
+    volumes:
+      - ./deployment:/docker-entrypoint-initdb.d:ro
+      - data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD","mysqladmin","ping","-h","127.0.0.1"]
+      interval: 5s
+      timeout: 3s
+      retries: 25
+  web:
+    build: .
+    ports: ["127.0.0.1:5000:5000"]
+    environment:
+      CAMPUS_DB_HOST: db
+      CAMPUS_PUBLIC_URL: ${CAMPUS_PUBLIC_URL:-}
+      CAMPUS_MAIL_HOST: ${CAMPUS_MAIL_HOST:-}
+      CAMPUS_MAIL_USER: ${CAMPUS_MAIL_USER:-}
+      CAMPUS_MAIL_PASSWORD: ${CAMPUS_MAIL_PASSWORD:-}
+      CAMPUS_MAIL_PORT: ${CAMPUS_MAIL_PORT:-465}
+      CAMPUS_DB_PASSWORD: ${CAMPUS_DB_PASSWORD:?required}
+      CAMPUS_SESSION_SECRET: ${CAMPUS_SESSION_SECRET:?required}
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  data:

@@ -1,5 +1,8 @@
-
-Flask
-mysql-connector-python
+Flask>=3.1,<4
+mysql-connector-python>=8
 Werkzeug
 itsdangerous
+
+qrcode[pil]>=8.2,<9
+Pillow>=11,<14
+zxing-cpp>=3,<4

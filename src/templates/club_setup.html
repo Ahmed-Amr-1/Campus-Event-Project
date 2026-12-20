@@ -1,0 +1,9 @@
+{% extends 'account_base.html' %}{% block body %}
+<h1>Club settings</h1>
+<form method="post" enctype="multipart/form-data"><input type="hidden" name="page_key" value="{{ session.page_key }}">
+<input type="hidden" name="ops_token" value="{{ session.ops_token }}">
+<label>Registered manager email<input type="email" name="email" required></label>
+<label>New logo (optional)<input type="file" name="logo" accept="image/png,image/jpeg"></label>
+<p>The selected account will manage this club and its upcoming events.</p>
+<button>Save assignment</button></form>
+{% endblock %}

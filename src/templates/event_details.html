@@ -1,44 +1,50 @@
 <!-- ahmed -->
 <!DOCTYPE html>
 <html>
-<head>
+<head><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Event Details - Campus Hub</title>
-</head>
-<body>
+<link rel="stylesheet" href="/static/campus.css"></head>
+<body><nav class="campus-nav"><a href="/">Campus Hub</a><a href="/events">Events</a><a href="/calendar">Calendar</a><a href="/profile">My profile</a></nav>
 
     <h2>{{ event.title }}</h2>
-    <p>{{ event.description }}</p>
+    {% if event.upcoming and event.status == "Approved" %}
+        <p>Seats available: {{ event.available }} / {{ event.capacity }}</p>
+    {% endif %}
+    <p>{{ event.description }}</p><p>{{ event.start_date }} · {{ event.location }} · {{ event.status }}</p>
 
     {% for message in get_flashed_messages() %}
         <p>{{ message }}</p>
     {% endfor %}
 
-    {% if session.get("user_id") %}
-
-        {% if is_registered %}
-
-            <form method="POST"
-                  action="{{ url_for('registration.cancel_event', event_id=event.event_id) }}">
-                <button type="submit">
-                    Cancel Registration
-                </button>
-            </form>
-
-        {% else %}
-
-            <form method="POST"
-                  action="{{ url_for('registration.register_event', event_id=event.event_id) }}">
-                <button type="submit">
-                    Register
-                </button>
-            </form>
-
+    {% if event.status != "Approved" %}
+        <p>Registration is closed.</p>
+    {% elif not session.get("user_id") %}
+        <a href="/login">Log in to register</a>
+    {% elif not student %}
+        <p>Only students can register.</p>
+    {% elif is_registered %}
+        <h3>Your ticket</h3>
+        <img width="240" alt="Event QR ticket" src="/events/{{ event.event_id }}/ticket.png">
+        <p><a download="ticket.png" href="/events/{{ event.event_id }}/ticket.png">Save ticket</a></p>
+        {% if event.upcoming %}
+        <form method="post" action="{{ url_for('registration.cancel_event', event_id=event.event_id) }}">
+            <input type="hidden" name="page_key" value="{{ session.page_key }}">
+            <button>Cancel Registration</button>
+        </form>
         {% endif %}
-
+    {% elif waiting and event.upcoming %}
+        <p class="notice">You are on the waiting list. Check My tickets when a seat opens.</p>
+    {% elif event.upcoming %}
+        <form method="post" action="{{ url_for('registration.register_event', event_id=event.event_id) }}">
+            <input type="hidden" name="page_key" value="{{ session.page_key }}">
+            <label><input type="checkbox" name="wait" value="yes"> Join the waiting list if full</label>
+            <button>Register</button>
+        </form>
     {% else %}
-        <p>Please login to register.</p>
-        <a href="{{ url_for('auth.login') }}">Login</a>
+        <p>Registration is closed.</p>
     {% endif %}
-
+    {% if student and event.upcoming and event.status == "Approved" %}
+        {% include "favorite_action.html" %}
+    {% endif %}
 </body>
 </html>
