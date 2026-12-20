@@ -1,29 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="UTF-8">
     <title>Manage Events</title>
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
+<link rel="stylesheet" href="/static/campus.css"></head>
+<body><nav class="campus-nav"><a href="/">Campus Hub</a><a href="/events">Events</a><a href="/calendar">Calendar</a><a href="/profile">My profile</a></nav>
     <main class="container">
         <h1>Manage Events</h1>
 
         {% for event in events %}
         <article class="event-card">
             <h3>{{ event.title }}</h3>
+            <a href="/events/{{ event.event_id }}/check-in">Attendance and completion</a>
             <p>{{ event.start_date }}</p>
             <p>{{ event.status }}</p>
 
             {% if event.status in ["Approved", "Pending"] %}
 
+            <a href="/events/{{ event.event_id }}/budget">Budget</a>
             <a href="{{ url_for('events.edit_event', event_id=event.event_id) }}">
                 Edit
             </a>
 
             <form method="POST"
-                  action="{{ url_for('events.cancel_event', event_id=event.event_id) }}">
+                  action="{{ url_for('events.cancel_event', event_id=event.event_id) }}"><input type="hidden" name="page_key" value="{{ session.page_key }}">
 
                 <input type="hidden" name="token" value="{{ token }}">
                 <button type="submit">Cancel Event</button>

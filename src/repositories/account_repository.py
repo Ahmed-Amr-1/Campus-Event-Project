@@ -16,7 +16,7 @@ class AccountRepository(UserRepository):
             connection.close()
 
     def profile(self, uid):
-        rows = self.query("SELECT id,name,email,role,major,notice_mode,photo IS NOT NULL AS has_photo FROM users WHERE id=%s", (uid,))
+        rows = self.query("SELECT id,name,email,role,major,photo IS NOT NULL AS has_photo FROM users WHERE id=%s", (uid,))
         return rows[0] if rows else None
 
     def photo(self, uid):
@@ -37,9 +37,6 @@ class AccountRepository(UserRepository):
                 ON DUPLICATE KEY UPDATE club_id=VALUES(club_id)""", (uid,cid), True)
         else:
             self.query("DELETE FROM subscriptions WHERE student_id=%s AND club_id=%s", (uid,cid), True)
-
-    def set_mode(self, uid, mode):
-        self.query("UPDATE users SET notice_mode=%s WHERE id=%s", (mode,uid), True)
 
     def updates(self, uid):
         return self.query("""SELECT DISTINCT e.event_id,e.title,e.start_date,e.status,

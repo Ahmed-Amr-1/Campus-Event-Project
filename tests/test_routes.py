@@ -1,6 +1,5 @@
 
-from app import create_app
-app = create_app("testing")
+from app import app
 
 from controllers import (
     club_controller,

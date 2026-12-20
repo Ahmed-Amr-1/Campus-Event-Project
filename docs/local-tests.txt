@@ -1,5 +1,5 @@
-...............................................................Registration through QR seconds 0.071
-Dashboard seconds 0.015
+...................................Registration through QR seconds 0.053
+Dashboard seconds 0.007
 QR endpoint seconds 0.009
 .
 =============================== tests coverage ================================
@@ -9,27 +9,26 @@ Name                                          Stmts   Miss  Cover
 -----------------------------------------------------------------
 src\controllers\__init__.py                       0      0   100%
 src\controllers\approval_controller.py           17      0   100%
-src\controllers\auth_controller.py              115      7    94%
+src\controllers\auth_controller.py              106     29    73%
 src\controllers\budget_controller.py             27      3    89%
 src\controllers\club_controller.py               38      1    97%
-src\controllers\club_event_controller.py        150     37    75%
-src\controllers\event_controller.py             121     14    88%
+src\controllers\club_event_controller.py        139     35    75%
+src\controllers\event_controller.py              95     13    86%
 src\controllers\expense_controller.py            28      3    89%
 src\controllers\operations_controller.py         98      9    91%
-src\controllers\registration_controller.py       40      5    88%
+src\controllers\registration_controller.py       34      5    85%
 src\controllers\report_controller.py              7      0   100%
 src\repositories\__init__.py                      5      0   100%
-src\repositories\account_repository.py           32      1    97%
+src\repositories\account_repository.py           30      4    87%
 src\repositories\approval_repository.py          20      0   100%
-src\repositories\budget_repository.py            29      0   100%
+src\repositories\budget_repository.py            20      0   100%
 src\repositories\club_event_repository.py       160     23    86%
 src\repositories\club_repository.py              51      0   100%
-src\repositories\event_repository.py            122      0   100%
 src\repositories\expense_repository.py           28      3    89%
 src\repositories\operations_repository.py        51      2    96%
-src\repositories\registration_repository.py      92     13    86%
+src\repositories\registration_repository.py      68     12    82%
 src\repositories\report_repository.py            30      0   100%
-src\repositories\user_repository.py              44      1    98%
+src\repositories\user_repository.py              44     12    73%
 -----------------------------------------------------------------
-TOTAL                                          1305    122    91%
-64 passed in 5.80s
+TOTAL                                          1096    154    86%
+36 passed in 4.07s

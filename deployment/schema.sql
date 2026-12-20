@@ -69,7 +69,7 @@ CREATE TABLE event_feedback (
 ALTER TABLE events
 ADD COLUMN budget DECIMAL(10, 2) DEFAULT 0.00;
 
--- FR14 + Bonus Expense Categories
+-- FR14
 CREATE TABLE IF NOT EXISTS expenses (
     id INT AUTO_INCREMENT PRIMARY KEY,
     event_id INT,
@@ -89,21 +89,7 @@ CREATE VIEW Club AS SELECT id AS ClubID, name AS Name, description AS Descriptio
 CREATE VIEW Event AS SELECT event_id AS EventID,title AS Title,DATE(start_date) AS Date,TIME(start_date) AS Time,location AS Location,capacity AS Capacity,description AS Description,status AS ApprovalStatus FROM events;
 CREATE TABLE Budget (BudgetID INT PRIMARY KEY AUTO_INCREMENT, ClubID INT NOT NULL UNIQUE, AllocatedAmount DECIMAL(12,2) NOT NULL, RemainingAmount DECIMAL(12,2) NOT NULL, FOREIGN KEY (ClubID) REFERENCES clubs(id));
 CREATE VIEW Expense AS SELECT id AS ExpenseID,club_id AS ClubID,amount AS Amount,expense_date AS Date,description AS Description FROM expenses;
-ALTER TABLE users ADD notice_mode ENUM('all','registered','clubs') NOT NULL DEFAULT 'all';
 
-
-CREATE TABLE IF NOT EXISTS event_favorites (
-    student_id INT NOT NULL,
-    event_id INT NOT NULL,
-    PRIMARY KEY (student_id, event_id),
-    FOREIGN KEY (student_id) REFERENCES users(id),
-    FOREIGN KEY (event_id) REFERENCES events(event_id)
-);
 
 ALTER TABLE clubs ADD manager_id INT, ADD logo_image MEDIUMBLOB, ADD FOREIGN KEY (manager_id) REFERENCES users(id);
 ALTER TABLE registrations ADD ticket CHAR(48) CHARACTER SET ascii COLLATE ascii_bin UNIQUE, ADD checked_in DATETIME;
-
-CREATE TABLE waiting_list (
-    id INT PRIMARY KEY AUTO_INCREMENT,student_id INT NOT NULL,event_id INT NOT NULL,
-    UNIQUE(student_id,event_id),FOREIGN KEY(student_id) REFERENCES users(id),
-    FOREIGN KEY(event_id) REFERENCES events(event_id));

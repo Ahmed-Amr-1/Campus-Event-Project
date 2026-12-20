@@ -1,12 +1,10 @@
 # Campus Event & Student Club Hub
 
-CSAI 203 · Team 05 · Bonus
+CSAI 203 · Team 05 · Phase 5
 
 Students find events, register, save QR tickets and review events they attended.
 Club managers publish events, record attendance and track spending.
 Administrators approve events and manage club funds.
-
-The bonus adds notification filters, favorites, a waiting list, expense categories and budget alerts.
 
 ## Team
 
@@ -43,9 +41,7 @@ python deployment/demo.py
 
 ## Documents
 
-- [Bonus report](docs/CSAI203_BonusReport_Team05_202510874.pdf)
-- [Requirements v2](docs/CSAI203_SRS_v2_Team05_202510874.pdf)
-- [Design v2](docs/CSAI203_Design_v2_Team05_202510874.pdf)
+- [Final report](docs/FinalReport.pdf)
 - [Local test results](docs/local-tests.txt)
 - [Course topics and code examples](docs/CourseGuide.md)
 

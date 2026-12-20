@@ -36,15 +36,7 @@ class AccountService(AuthService):
                 return True
         return False
 
-    def preferences(self, uid, mode):
-        if mode not in ("all", "registered", "clubs"):
-            return False
-        self.repository.set_mode(uid, mode)
-        return True
-
-    def notifications(self, uid, mode="all"):
-        from services.notification_strategy import select_strategy
-        strategy = select_strategy(mode)
+    def notifications(self, uid):
         messages = []
         now = datetime.now()
         for event in self.repository.updates(uid):
@@ -52,7 +44,7 @@ class AccountService(AuthService):
             start = event["start_date"]
             if event["registered"] and status in ("cancelled","canceled"):
                 messages.append("Cancelled: " + event["title"])
-            elif strategy.include(event) and status == "approved" and start and start > now:
+            elif status == "approved" and start and start > now:
                 label = "Your upcoming event" if event["registered"] else "Club update"
                 messages.append(f"{label}: {event['title']} — {start:%d %b %H:%M}")
         return messages

@@ -1,14 +1,7 @@
-<!-- ahmed -->
-
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><title>Campus Hub</title></head>
-<body>
-  <h1>Welcome to Campus Hub</h1>
-  <p>Discover events and student clubs.</p>
-  <a href="/login">Login</a> |
-  <a href="/register">Register</a> |
-  <a href="/events">Explore Events</a> |
-  <a href="/clubs/create">Create Club</a> |
-  <a href="/events/create">Create Event</a> |
-  <a href="/admin/approvals">Admin Approvals</a>
-</body></html>
+{% extends 'account_base.html' %}{% block body %}
+<h1>Campus Hub</h1><p>Explore university events, manage your tickets and follow clubs.</p>
+<p><a href="/events">Explore events</a> · <a href="/calendar">Calendar</a></p>
+{% if session.get("user_id") %}<p><a href="/profile">Open my dashboard</a> · <a href="/my-tickets">Tickets</a> · <a href="/feedback">Feedback</a></p>
+<p><a href="/clubs/create">Propose a club</a></p>
+{% else %}<p><a href="/login">Log in</a> · <a href="/register">Create account</a></p>{% endif %}
+{% endblock %}

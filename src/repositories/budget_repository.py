@@ -48,37 +48,5 @@ class BudgetRepository:
         cursor.close()
         conn.close()
 
-    def get_budget_alerts(self):
-        conn = get_db_connection()
-        cursor = conn.cursor(dictionary=True)
-
-        query = """
-            SELECT
-                Club.ClubID,
-                Club.Name,
-                Budget.AllocatedAmount,
-                Budget.RemainingAmount,
-                (Budget.AllocatedAmount - Budget.RemainingAmount) AS TotalSpent,
-                CASE
-                    WHEN Budget.RemainingAmount <= 0
-                    THEN 'Budget exhausted'
-                    ELSE 'Budget warning'
-                END AS AlertStatus
-            FROM Club
-            JOIN Budget ON Club.ClubID = Budget.ClubID
-            WHERE Budget.AllocatedAmount > 0
-            AND (
-                Budget.AllocatedAmount - Budget.RemainingAmount
-            ) >= (Budget.AllocatedAmount * 0.80)
-        """
-
-        cursor.execute(query)
-        alerts = cursor.fetchall()
-
-        cursor.close()
-        conn.close()
-
-        return alerts
-
 
 budget_repository = BudgetRepository()

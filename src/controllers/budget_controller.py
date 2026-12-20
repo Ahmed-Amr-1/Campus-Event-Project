@@ -19,7 +19,7 @@ budget_bp = Blueprint("budget", __name__)
 def budgets():
     from controllers.auth_controller import account
     budgets_list = allowed_rows(get_budgets())
-    alerts = allowed_rows(get_budget_alerts())
+    alerts = []
 
     return render_template(
         "budgets.html",

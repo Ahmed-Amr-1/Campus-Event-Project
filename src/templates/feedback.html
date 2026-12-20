@@ -1,20 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="UTF-8">
     <title>Event Feedback</title>
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
+<link rel="stylesheet" href="/static/campus.css"></head>
+<body><nav class="campus-nav"><a href="/">Campus Hub</a><a href="/events">Events</a><a href="/calendar">Calendar</a><a href="/profile">My profile</a></nav>
     <main class="container">
         <h1>Event Feedback</h1>
+    {% for message in get_flashed_messages() %}
+        <p class="notice" role="status">{{ message }}</p>
+    {% endfor %}
 
         {% for event in events %}
         <article class="event-card">
             <h3>{{ event.title }}</h3>
 
-            <form method="POST">
+            <form method="POST"><input type="hidden" name="page_key" value="{{ session.page_key }}">
                 <input type="hidden" name="token" value="{{ token }}">
                 <input type="hidden" name="event_id"
                        value="{{ event.event_id }}">

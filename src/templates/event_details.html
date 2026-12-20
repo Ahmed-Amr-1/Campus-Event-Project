@@ -32,19 +32,13 @@
             <button>Cancel Registration</button>
         </form>
         {% endif %}
-    {% elif waiting and event.upcoming %}
-        <p class="notice">You are on the waiting list. Check My tickets when a seat opens.</p>
     {% elif event.upcoming %}
         <form method="post" action="{{ url_for('registration.register_event', event_id=event.event_id) }}">
             <input type="hidden" name="page_key" value="{{ session.page_key }}">
-            <label><input type="checkbox" name="wait" value="yes"> Join the waiting list if full</label>
             <button>Register</button>
         </form>
     {% else %}
         <p>Registration is closed.</p>
-    {% endif %}
-    {% if student and event.upcoming and event.status == "Approved" %}
-        {% include "favorite_action.html" %}
     {% endif %}
 </body>
 </html>

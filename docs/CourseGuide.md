@@ -13,8 +13,6 @@ Read the code in this order. The references below identify the topic in the supp
 | Unit and integration tests | Lectures 9 and 10 | tests/test_workflows.py |
 | GitHub Actions | Lecture 11 | .github/workflows/ |
 | Docker | Lecture 12 | Dockerfile and docker-compose.yml |
-| Strategy | Lecture 8 | notification_strategy.py chooses which events to show |
-| Factory and Adapter | Project brief, section 1B and 1D | create_app selects settings. TicketAdapter reads and writes QR images. |
 
 ## Trace a registration
 

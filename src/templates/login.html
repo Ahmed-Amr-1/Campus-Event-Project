@@ -1,5 +1,5 @@
 {% extends 'account_base.html' %}{% block body %}
-<h1>Log in</h1><form method="post">{% include 'form_token.html' %}
+<h1>Log in</h1><form method="post"><input type="hidden" name="page_key" value="{{ session.page_key }}">{% include 'form_token.html' %}
 
 <label>University email<input type="email" name="email" required></label>
 <label>Password<input type="password" name="password" required></label>

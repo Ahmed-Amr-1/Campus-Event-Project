@@ -10,28 +10,11 @@ from repositories.user_repository import UserRepository
 
 aya_bp = Blueprint('aya', __name__)
 
-VALID_EXPENSE_CATEGORIES = ('Venue', 'Catering', 'Marketing', 'Equipment', 'Other')
-
-
-def check_budget_alert(budget, total_spent, threshold=0.8):
+def budget_summary(budget, total_spent):
     budget = float(budget or 0)
-    total_spent = float(total_spent or 0)
-    remaining = budget - total_spent
-    usage_percent = round((total_spent / budget) * 100, 2) if budget > 0 else 0
-
-    alert = None
-    if budget > 0 and total_spent >= budget:
-        alert = 'CRITICAL: Budget exceeded!'
-    elif budget > 0 and (total_spent / budget) >= threshold:
-        alert = f'WARNING: Budget is {int(usage_percent)}% used!'
-
-    return {
-        'budget': budget,
-        'total_spent': total_spent,
-        'remaining': remaining,
-        'usage_percent': usage_percent,
-        'alert': alert
-    }
+    spent = float(total_spent or 0)
+    return dict(budget=budget, total_spent=spent, remaining=budget-spent,
+                usage_percent=round(100*spent/budget,2) if budget else 0)
 
 
 def current_user_id():
@@ -168,7 +151,7 @@ def event_budget_page(event_id):
 
     if request.method == 'POST':
         description = request.form.get('description', '').strip()
-        category = request.form.get('category', 'Other').strip()
+        category = 'Other'
         try:
             amount = money(request.form.get('amount', 0))
             if amount <= 0:
@@ -177,28 +160,24 @@ def event_budget_page(event_id):
             flash('Expense amount must be greater than zero.', 'danger')
             return redirect(url_for('aya.event_budget_page', event_id=event_id))
 
-        if category not in VALID_EXPENSE_CATEGORIES:
-            flash('Invalid expense category.', 'danger')
-            return redirect(url_for('aya.event_budget_page', event_id=event_id))
-
         if not ClubEventRepository.add_expense(event_id, amount, category, description, current_user_id()):
             flash('Missing or insufficient club budget.', 'danger')
             return redirect(url_for('aya.event_budget_page', event_id=event_id))
         flash('Expense recorded successfully.', 'success')
-
         return redirect(url_for('aya.event_budget_page', event_id=event_id))
 
     summary_data = ClubEventRepository.get_budget_summary(event_id)
     if not summary_data:
         abort(404)
 
-    status = check_budget_alert(summary_data['budget'], summary_data['total_spent'])
+    status = budget_summary(summary_data['budget'], summary_data['total_spent'])
     expenses = ClubEventRepository.get_expenses_by_event(event_id)
     return render_template(
         'event_budget.html',
         event=summary_data,
         budget_status=status,
         expenses=expenses,
-        categories=VALID_EXPENSE_CATEGORIES,
+
         is_admin=is_admin()
     )
+

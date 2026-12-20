@@ -50,11 +50,6 @@
 </form>
         </section>
         <h2 class="section-title">Upcoming Events</h2>
-        {% if can_favorite %}
-    <a href="{{ url_for('events.favorites') }}">
-        My Favorites
-    </a>
-   {% endif %}
         <section class="events-grid">
             {% for event in events %}
 
@@ -76,9 +71,6 @@
                         <a href="{{ url_for('registration.event_details', event_id=event.event_id) }}">
                             View Details
                         </a>
-                        {% if can_favorite %}
-    {% include "favorite_action.html" %}
-  {% endif %}
                     </div>
 
                 </article>
