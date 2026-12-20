@@ -1,12 +1,12 @@
 <!-- aya -->
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="UTF-8">
     <title>Admin Approval Dashboard</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
+<link rel="stylesheet" href="/static/campus.css"></head>
+<body class="bg-light"><nav class="campus-nav"><a href="/">Campus Hub</a><a href="/events">Events</a><a href="/calendar">Calendar</a><a href="/profile">My profile</a></nav>
 <div class="container mt-5">
     <h2 class="mb-4">Admin Approval Dashboard</h2>
 
@@ -38,10 +38,10 @@
                     <td>{{ c.description }}</td>
                     <td>{{ c.creator_name }}</td>
                     <td>
-                        <form method="POST" action="/admin/club/{{ c.id }}/approved" class="d-inline">
+                        <form method="POST" action="/admin/club/{{ c.id }}/approved" class="d-inline"><input type="hidden" name="page_key" value="{{ session.page_key }}">
                             <button class="btn btn-sm btn-success">Approve</button>
                         </form>
-                        <form method="POST" action="/admin/club/{{ c.id }}/rejected" class="d-inline">
+                        <form method="POST" action="/admin/club/{{ c.id }}/rejected" class="d-inline"><input type="hidden" name="page_key" value="{{ session.page_key }}">
                             <button class="btn btn-sm btn-danger">Reject</button>
                         </form>
                     </td>
@@ -71,15 +71,15 @@
             <tbody>
                 {% for e in events %}
                 <tr>
-                    <td>{{ e.title }}</td>
+                    <td>{{ e.title }} <a href="/events/{{ e.id }}/budget">Budget</a></td>
                     <td>{{ e.club_name }}</td>
                     <td>{{ e.event_date }} at {{ e.event_time }}</td>
                     <td>{{ e.location }}</td>
                     <td>
-                        <form method="POST" action="/admin/event/{{ e.id }}/approved" class="d-inline">
+                        <form method="POST" action="/admin/event/{{ e.id }}/approved" class="d-inline"><input type="hidden" name="page_key" value="{{ session.page_key }}">
                             <button class="btn btn-sm btn-success">Approve</button>
                         </form>
-                        <form method="POST" action="/admin/event/{{ e.id }}/rejected" class="d-inline">
+                        <form method="POST" action="/admin/event/{{ e.id }}/rejected" class="d-inline"><input type="hidden" name="page_key" value="{{ session.page_key }}">
                             <button class="btn btn-sm btn-danger">Reject</button>
                         </form>
                     </td>

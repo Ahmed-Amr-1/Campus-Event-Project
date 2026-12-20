@@ -6,11 +6,24 @@ from models.modelsuser import get_connection
 
 class ClubEventRepository:
     @staticmethod
+    def manager_clubs(uid):
+        conn = get_connection()
+        try:
+            with conn.cursor() as cur:
+                cur.execute("SELECT id FROM clubs WHERE COALESCE(manager_id,created_by)=%s AND status='approved'", (uid,))
+                return [row[0] for row in cur.fetchall()]
+        finally:
+            conn.close()
+
+    @staticmethod
     def create_club(club):
         conn = get_connection()
         try:
             cur = conn.cursor()
             try:
+                cur.execute("SELECT id FROM clubs WHERE name=%s LIMIT 1", (club.name,))
+                if cur.fetchone():
+                    raise ValueError("Club name already in use")
                 cur.execute(
                     'INSERT INTO clubs (name, description, category, created_by, status) '
                     'VALUES (%s, %s, %s, %s, %s)',
@@ -56,7 +69,7 @@ class ClubEventRepository:
                     VALUES (%s, %s, %s, 'Pending', %s, %s, %s, %s, %s)
                 """,
                     (event.title, event.description, event.capacity, start_date,
-                     event.location, club['category'], event.club_id, event.created_by)
+                     event.location, club['category'] or 'General', event.club_id, event.created_by)
                 )
                 conn.commit()
                 return True
@@ -142,5 +155,110 @@ class ClubEventRepository:
         except Exception:
             conn.rollback()
             raise
+        finally:
+            conn.close()
+
+    @staticmethod
+    def allocate_budget(event_id, budget):
+        conn = get_connection()
+        try:
+            cur = conn.cursor()
+            try:
+                cur.execute(
+                    "UPDATE events SET budget = %s WHERE event_id = %s",
+                    (budget, event_id)
+                )
+                conn.commit()
+                return cur.rowcount > 0
+            finally:
+                cur.close()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
+
+    @staticmethod
+    def add_expense(event_id, amount, category='Other', description='', created_by=None):
+        conn = get_connection()
+        try:
+            cur = conn.cursor()
+            try:
+                cur.execute(
+                    """
+                    INSERT INTO expenses (event_id, amount, category, description, created_by, club_id, expense_date)
+                    SELECT event_id,%s,%s,%s,%s,club_id,CURDATE() FROM events WHERE event_id=%s
+                    """,
+                    (amount, category, description, created_by, event_id)
+                )
+                expense_id = cur.lastrowid
+                cur.execute("UPDATE Budget SET RemainingAmount=RemainingAmount-%s "
+                            "WHERE ClubID=(SELECT club_id FROM events WHERE event_id=%s) "
+                            "AND RemainingAmount >= %s", (amount, event_id, amount))
+                if cur.rowcount != 1:
+                    conn.rollback()
+                    return None
+                conn.commit()
+                return expense_id
+            finally:
+                cur.close()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
+
+    @staticmethod
+    def get_budget_summary(event_id):
+        conn = get_connection()
+        try:
+            cur = conn.cursor(dictionary=True)
+            try:
+                cur.execute(
+                    """
+                    SELECT event_id AS id, title, COALESCE(budget, 0) AS budget
+                    FROM events
+                    WHERE event_id = %s
+                    """,
+                    (event_id,)
+                )
+                event = cur.fetchone()
+                if not event:
+                    return None
+
+                cur.execute(
+                    "SELECT COALESCE(SUM(amount), 0) AS total_spent FROM expenses WHERE event_id = %s",
+                    (event_id,)
+                )
+                spent = cur.fetchone()['total_spent']
+                return {
+                    'id': event['id'],
+                    'title': event['title'],
+                    'budget': float(event['budget']),
+                    'total_spent': float(spent)
+                }
+            finally:
+                cur.close()
+        finally:
+            conn.close()
+
+    @staticmethod
+    def get_expenses_by_event(event_id):
+        conn = get_connection()
+        try:
+            cur = conn.cursor(dictionary=True)
+            try:
+                cur.execute(
+                    """
+                    SELECT id, event_id, amount, category, description, created_at
+                    FROM expenses
+                    WHERE event_id = %s
+                    ORDER BY created_at DESC
+                    """,
+                    (event_id,)
+                )
+                return cur.fetchall()
+            finally:
+                cur.close()
         finally:
             conn.close()

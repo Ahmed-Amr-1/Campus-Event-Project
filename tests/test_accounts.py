@@ -29,6 +29,9 @@ class MemoryUsers:
     def edit(self, uid, name, major, photo, mime):
         self.user.update(name=name, major=major)
 
+    def set_mode(self, uid, mode):
+        self.user["notice_mode"] = mode
+
     def updates(self, uid):
         return [dict(registered=False, following=True, status="Approved", title="AI workshop",
                      start_date=datetime.now()+timedelta(days=1))] if self.following else []
@@ -74,10 +77,8 @@ class Accounts(TestCase):
         self.assertEqual(self.service.notifications(1), [])
 
     def test_http(self):
-        app = Flask(__name__, template_folder="../src/templates")
-        app.testing = True
-        app.secret_key = "test-only"
-        app.register_blueprint(auth.auth_bp)
+        from app import create_app
+        app = create_app("testing")
         app.config["TEST_USERS"] = self.repo
         client = app.test_client()
         for path in ("/login","/register","/forgot"):
@@ -91,5 +92,7 @@ class Accounts(TestCase):
         self.assertEqual(client.get("/profile/edit").status_code,200)
         self.assertIn(b"CSAI",post("/profile/edit",name="Ahmed",major="CSAI").data)
         self.assertIn(b"AI workshop",post("/clubs/2/subscription",action="follow").data)
+        self.assertNotIn(b"AI workshop",post("/preferences",mode="registered").data)
+        self.assertIn(b"AI workshop",post("/preferences",mode="clubs").data)
         self.assertNotIn(b"AI workshop",post("/clubs/2/subscription",action="unfollow").data)
         self.assertIn(b"Log in",post("/logout").data)

@@ -1,0 +1,9 @@
+{% extends 'account_base.html' %}{% block body %}
+<h1>Event attendance</h1><p role="status">{{ message }}</p>
+<form method="post" enctype="multipart/form-data"><input type="hidden" name="page_key" value="{{ session.page_key }}">
+<input type="hidden" name="ops_token" value="{{ session.ops_token }}">
+<label>Take a photo or choose a QR image<input name="ticket" type="file" accept="image/png,image/jpeg" capture="environment" required></label>
+<button>Check in</button></form>
+<hr><p>Complete the event only after attendance is recorded.</p>
+<form method="post"><input type="hidden" name="page_key" value="{{ session.page_key }}"><input type="hidden" name="ops_token" value="{{ session.ops_token }}"><button name="finish" value="1">Finish event</button></form>
+{% endblock %}

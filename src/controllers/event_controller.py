@@ -1,5 +1,5 @@
 import secrets
-from flask import Blueprint, render_template, request
+from flask import flash, Blueprint, render_template, request
 from flask import session, redirect, url_for, abort
 from datetime import datetime
 from models.event import get_events, get_owned_event
@@ -49,6 +49,9 @@ def show_events():
 
     events = get_events(keyword, date_from, date_to, club_category)
     can_favorite = is_student(session.get("user_id"))
+    favorite_ids = []
+    if can_favorite:
+        favorite_ids = [row["event_id"] for row in get_favorite_events(session["user_id"])]
 
     return render_template(
         "events.html",
@@ -58,19 +61,8 @@ def show_events():
         date_to=date_to,
         club_category=club_category,
         can_favorite=can_favorite,
+        favorite_ids=favorite_ids,
         token=form_token() if can_favorite else None
-    )
-
-
-@event_bp.route("/manage-events")
-def manage_events():
-    user_id = manager_id()
-    events = get_manager_events(user_id)
-
-    return render_template(
-        "manage_events.html",
-        events=events,
-        token=form_token()
     )
 
 
@@ -159,6 +151,7 @@ def feedback():
         if not add_feedback(user_id, event_id, rating, review):
             abort(400)
 
+        flash("Thank you. Your feedback was saved.")
         return redirect(url_for("events.feedback"))
 
     return render_template(

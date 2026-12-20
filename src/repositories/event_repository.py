@@ -151,32 +151,6 @@ def get_manager_events(user_id):
 
 
 
-def get_feedback_events(user_id):
-    connection = get_connection()
-    cursor = connection.cursor(dictionary=True)
-
-    try:
-        cursor.execute("""
-            SELECT e.event_id, e.title, e.start_date
-            FROM events e
-            JOIN registrations r ON e.event_id = r.event_id
-            WHERE r.student_id = %s
-            AND r.status = 'Attended'
-            AND e.status = 'Completed'
-            AND e.start_date < NOW()
-            AND NOT EXISTS (
-                SELECT 1 FROM event_feedback f
-                WHERE f.student_id = r.student_id
-                AND f.event_id = e.event_id
-            )
-        """, (user_id,))
-
-        return cursor.fetchall()
-    finally:
-        cursor.close()
-        connection.close()
-
-
 def get_calendar_events(year, month):
     connection = get_connection()
     cursor = connection.cursor(dictionary=True)

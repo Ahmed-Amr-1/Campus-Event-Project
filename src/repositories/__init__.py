@@ -1,0 +1,6 @@
+
+from repositories.club_repository import club_repository
+from repositories.budget_repository import budget_repository
+from repositories.expense_repository import expense_repository
+from repositories.approval_repository import event_repository
+from repositories.report_repository import report_repository

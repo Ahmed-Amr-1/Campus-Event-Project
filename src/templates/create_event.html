@@ -1,12 +1,12 @@
 <!-- aya -->
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="UTF-8">
     <title>Create Event</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
+<link rel="stylesheet" href="/static/campus.css"></head>
+<body class="bg-light"><nav class="campus-nav"><a href="/">Campus Hub</a><a href="/events">Events</a><a href="/calendar">Calendar</a><a href="/profile">My profile</a></nav>
 <div class="container mt-5" style="max-width: 650px;">
     <div class="card shadow-sm p-4">
         <h3 class="mb-3">Create a Club Event</h3>
@@ -19,10 +19,10 @@
 
         {% if not clubs %}
             <div class="alert alert-warning">
-                No approved clubs available yet. <a href="/clubs/create">Create a club</a> and approve it in the <a href="/admin/approvals">Admin Panel</a> first.
+                No approved clubs available yet. <a href="/clubs/create">Create a club</a> and ask an admin to approve it and assign a manager.
             </div>
         {% else %}
-        <form method="POST">
+        <form method="POST"><input type="hidden" name="page_key" value="{{ session.page_key }}">
             <div class="mb-3">
                 <label class="form-label">Select Approved Club *</label>
                 <select name="club_id" class="form-select" required>
@@ -63,7 +63,7 @@
         </form>
         {% endif %}
         <div class="mt-3 text-center">
-            <a href="/clubs/create">Create Club</a> | <a href="/admin/approvals">Admin Panel</a>
+            <a href="/clubs/create">Create Club</a> | <a href="/profile">My dashboard</a>
         </div>
     </div>
 </div>
