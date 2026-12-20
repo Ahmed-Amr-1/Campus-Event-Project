@@ -113,7 +113,7 @@ class TestClubEvents(TestCase):
     def test_student_cannot_approve(self, find_user):
         find_user.return_value = {"role": "student"}
         for path in ("/admin/approvals", "/admin/club/2/approved", "/admin/event/4/approved"):
-        response = self.client.get(path) if path == "/admin/approvals" else self.client.post(path)
+            response = self.client.get(path) if path == "/admin/approvals" else self.client.post(path)
             
             self.assertEqual(response.status_code, 403)
         self.connection.cursor.assert_not_called()
