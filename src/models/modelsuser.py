@@ -1,5 +1,6 @@
 # ahmed
 import os
+from flask import current_app
 import mysql.connector
 
 
@@ -9,6 +10,6 @@ def get_connection():
         port=3306,
         user="campus_app",
         password=os.environ["CAMPUS_DB_PASSWORD"],
-        database=os.getenv("CAMPUS_DB_NAME", "campus_hub")
+        database=current_app.config["DB_NAME"]
     )
 
