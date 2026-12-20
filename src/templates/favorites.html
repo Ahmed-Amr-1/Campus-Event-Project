@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Favorites</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<main class="container">
+    <h1>My Favorite Events</h1>
+
+    <a href="{{ url_for('events.show_events') }}">
+        Back to Events
+    </a>
+
+    <section class="events-grid">
+        {% for event in events %}
+            <article class="event-card">
+                <div class="card-content">
+                    <h3>{{ event.title }}</h3>
+                    <p>{{ event.description }}</p>
+                    <p>{{ event.start_date }}</p>
+                    <p>{{ event.location }}</p>
+                    <p>{{ event.status }}</p>
+
+                    <form method="POST"
+                          action="{{ url_for('events.delete_favorite', event_id=event.event_id) }}">
+                        <input type="hidden" name="token" value="{{ token }}">
+                        <button type="submit">Remove Favorite</button>
+                    </form>
+                </div>
+            </article>
+        {% else %}
+            <p>You have no favorite events.</p>
+        {% endfor %}
+    </section>
+</main>
+
+</body>
+</html>

@@ -1,5 +1,4 @@
-<!-- hamza -->
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -9,7 +8,6 @@
           href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-
     <header class="navbar">
         <h2>CampusHub</h2>
         <span>Zewail City</span>
@@ -61,13 +59,14 @@
     </select>
 
     <button type="submit">Search</button>
-
 </form>
-
         </section>
-
         <h2 class="section-title">Upcoming Events</h2>
-
+        {% if can_favorite %}
+    <a href="{{ url_for('events.favorites') }}">
+        My Favorites
+    </a>
+   {% endif %}
         <section class="events-grid">
             {% for event in events %}
 
@@ -89,6 +88,13 @@
                         <a href="{{ url_for('registration.event_details', event_id=event.event_id) }}">
                             View Details
                         </a>
+                        {% if can_favorite %}
+    <form method="POST"
+          action="{{ url_for('events.save_favorite', event_id=event.event_id) }}">
+        <input type="hidden" name="token" value="{{ token }}">
+        <button type="submit">Add to Favorites</button>
+    </form>
+  {% endif %}
                     </div>
 
                 </article>

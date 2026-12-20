@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Event</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Edit Event</h1>
+
+        <form method="POST">
+            <input type="hidden" name="token" value="{{ token }}">
+            <label>Title</label>
+            <input name="title" value="{{ event.title }}" required>
+
+            <label>Description</label>
+            <textarea name="description">{{ event.description }}</textarea>
+
+            <label>Date and Time</label>
+            <input type="datetime-local" name="start_date"
+                   value="{{ event.start_date.strftime('%Y-%m-%dT%H:%M') }}"
+                   required>
+
+            <label>Location</label>
+            <input name="location" value="{{ event.location }}" required>
+
+            <label>Capacity</label>
+            <input type="number" name="capacity"
+                   value="{{ event.capacity }}" min="1" required>
+
+            <button type="submit">Save Changes</button>
+
+            <a href="{{ url_for('events.show_events') }}">Back</a>
+        </form>
+    </main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Feedback</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Event Feedback</h1>
+
+        {% for event in events %}
+        <article class="event-card">
+            <h3>{{ event.title }}</h3>
+
+            <form method="POST">
+                <input type="hidden" name="token" value="{{ token }}">
+                <input type="hidden" name="event_id"
+                       value="{{ event.event_id }}">
+
+                <label>Rating</label>
+                <select name="rating" required>
+                    <option value="1">1 Star</option>
+                    <option value="2">2 Stars</option>
+                    <option value="3">3 Stars</option>
+                    <option value="4">4 Stars</option>
+                    <option value="5">5 Stars</option>
+                </select>
+
+                <label>Review</label>
+                <textarea name="review" maxlength="500"></textarea>
+
+                <button type="submit">Submit Feedback</button>
+            </form>
+        </article>
+        {% else %}
+        <p>No events available for feedback.</p>
+        {% endfor %}
+
+        <a href="{{ url_for('events.show_events') }}">Back</a>
+    </main>
+</body>
+</html>
